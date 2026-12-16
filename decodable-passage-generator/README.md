@@ -110,7 +110,7 @@ follow the recipe — not an audit log.
 - Scope & sequence is a shared teaching method — fine to follow.
 - Dolch (1936) is public domain — fine for sight words.
 - Fry is **not** free — never use it.
-- Never reproduce UFLI's wording, word lists, or page design. Original text only.
+- Never reproduce the program's wording, word lists, or page design. Original text only.
 
 ---
 
@@ -194,23 +194,23 @@ Spelling alone cannot settle words like `lens` (is that `-s` a plural?), `snow`
 rather than quietly passed. **The fix is a word bank** — an approved word list
 per lesson with each word's grapheme breakdown. That is the next thing to build.
 
-## Verified against UFLI, July 2026
+## Verified against the published program, July 2026
 
-An agent checked the whole list against UFLI Foundations' published Toolbox and
+An agent checked the whole list against the program's published Toolbox and
 Scope & Sequence.
 
-**The lesson order is correct.** Every lesson number teaches what UFLI says it
+**The lesson order is correct.** Every lesson number teaches what the program says it
 teaches, in the right sequence, and the count of 128 is right. The cumulative
-model — a child at lesson N has had 1..N — matches everything UFLI publishes;
-UFLI documents no prerequisites beyond plain sequence.
+model — a child at lesson N has had 1..N — matches everything the program publishes;
+The program documents no prerequisites beyond plain sequence.
 
 **17 entries had typos**, now corrected in `CURRICULUM_CORRECTIONS` in
-`build_sound_list.py`, each citing what the tool says and what UFLI teaches. The
+`build_sound_list.py`, each citing what the tool says and what the program teaches. The
 ones that changed what a child could read:
 
-| Lesson | Tool said | UFLI teaches |
+| Lesson | Tool said | Program teaches |
 |---|---|---|
-| 94 | `schwa` | `ea` /ĕ/ (head) and `a` /ŏ/ (want) — UFLI has no schwa lesson |
+| 94 | `schwa` | `ea` /ĕ/ (head) and `a` /ŏ/ (want) — the program has no schwa lesson |
 | 98 | silent letters `kn, wr, mb, m` | `kn, wr, mb` only — `mn` is taught nowhere in the 128 |
 | 114 | `... high ...` | `aigh` — previously dropped, so never taught at all |
 | 58 | `u` | `u_e`, and it carries a second sound /yū/ (cube) |
@@ -221,13 +221,13 @@ ones that changed what a child could read:
 
 **Two things worth knowing:**
 
-1. **The unit labels were not UFLI's.** UFLI has **14 units, all contiguous
+1. **The unit labels were not the program's.** The program has **14 units, all contiguous
    blocks** of consecutive lessons. The tool had 8 units that were not in numeric
    order — Lesson 98 filed under "VCe", lessons 84–88 placed before 77–83.
    Anything grouping by those units showed lessons out of teaching order. The
-   real 14 are now in `UFLI_UNITS`.
+   real 14 are now in `UNITS_LIST`.
 
-2. **The wording matches a Learning A-Z correlation chart**, not UFLI's own
+2. **The wording matches a Learning A-Z correlation chart**, not the program's own
    document — every typo is a one- or two-character slip off that chart. Worth
    knowing which document to re-check against.
 

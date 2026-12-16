@@ -974,7 +974,7 @@
  "heartWordContract": "allowedHeartWords are EXEMPT from forbiddenLetterPatterns. 'the' contains th and is legal from lesson 1 because it is learned by sight, not sounded out. Any checker must test heart-word membership BEFORE testing letter patterns.",
  "source": "phonics-assessment-tool/index.html curriculum object",
  "totalLessons": 128,
- "correctedAgainstUFLI": [],
+ "correctedAgainstSource": [],
  "correctionsStillNeededInTheAssessmentTool": "None. The assessment tool was corrected at source, 2026-07-28.",
  "letterPatternTaughtAt": {
   "ff": 42,
@@ -4230,7 +4230,7 @@
    "unit": "Unit 1: Alphabet",
    "toolUnit": "Unit 1: Alphabet & Sounds",
    "introduces": {
-    "note": "l practice. UFLI lists no second item here; ai is Lesson 84."
+    "note": "l practice. The program lists no second item here; ai is Lesson 84."
    },
    "allowedGraphemes": [
     "a",
@@ -23457,7 +23457,7 @@
      "ea_short_e",
      "a_short_o"
     ],
-    "note": "UFLI teaches short e spelled ea (head, bread) and short o spelled a (want, wash) here. The tool had a schwa lesson, which UFLI does not have."
+    "note": "The program teaches short e spelled ea (head, bread) and short o spelled a (want, wash) here. The tool had a schwa lesson, which the program does not have."
    },
    "allowedGraphemes": [
     "a",
@@ -25031,7 +25031,7 @@
     "patterns": [
      "silent_letters"
     ],
-    "note": "UFLI teaches exactly three silent-letter patterns here. mn is not taught anywhere in the 128, and talk/calm/half are not part of this lesson."
+    "note": "The program teaches exactly three silent-letter patterns here. mn is not taught anywhere in the 128, and talk/calm/half are not part of this lesson."
    },
    "allowedGraphemes": [
     "a",
@@ -32850,7 +32850,7 @@
     "patterns": [
      "signal_vowels"
     ],
-    "note": "c=/s/ and g=/j/ only; UFLI has no s=/z/ here."
+    "note": "c=/s/ and g=/j/ only; the program has no s=/z/ here."
    },
    "allowedGraphemes": [
     "a",

@@ -2,7 +2,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UFLI Foundations Tracker</title>
+<title>Phonics Lesson Tracker</title>
 <!-- WHAT WAS WRONG: two CDN scripts sat here with no defer, so a school filter
      that lets the request hang (rather than refuse it) held the WHOLE page
      blank white until it gave up — even though nothing on the page needs a
@@ -221,10 +221,9 @@
   <div class="save-warn" id="saveWarn" role="alert"></div>
 
   <div class="header">
-    <h1>UFLI Foundations Tracker</h1>
+    <h1>Phonics Lesson Tracker</h1>
     <p class="attrib">An independent tracker built by a classroom teacher.
-      <strong>Not affiliated with, endorsed by, or produced by UFLI or the
-      University of Florida Literacy Institute.</strong> It follows the published
+      <strong>Not affiliated with, endorsed by, or produced by any curriculum publisher.</strong> It follows a published
       scope and sequence &mdash; a teaching method, freely followable &mdash; and
       every word, sentence, and worksheet here is original. Sight words come from
       the public-domain Dolch list (1936).</p>
@@ -359,7 +358,7 @@
 </div>
 
 <script>
-// UFLI Foundations curriculum - All 128 Lessons (K-2)
+// Phonics scope and sequence - All 128 Lessons (K-2)
 const curriculum = {
   "Unit 1: Alphabet & Sounds": {
     lessons: [
@@ -565,7 +564,7 @@ function todayLocal() {
 // ---------------------------------------------------------------------------
 // Saving on this laptop
 //
-// WHAT WAS WRONG: nothing was ever saved. The file read 'ufliAssessments' into
+// WHAT WAS WRONG: nothing was ever saved. The file read the saved record into
 // a variable it then never used again, so a reload — or a tab closed by
 // accident — silently destroyed a whole assessment, and there was no warning
 // either. Everything on screen is written here after every change and read
@@ -574,7 +573,7 @@ function todayLocal() {
 // Every call is wrapped. Safari's private window and a full disk both make
 // localStorage throw, and a silent failure here loses a teacher's morning.
 // ---------------------------------------------------------------------------
-const STORE_KEY = 'ufli-assessment';
+const STORE_KEY = 'phonics-assessment';
 
 function hasContent() {
   return Object.values(scores).some(s => s) ||
@@ -630,6 +629,17 @@ window.addEventListener('storage', e => {
   say('This assessment was just changed in another tab of this tool, so this ' +
       'tab has caught up to match it. Working in one tab at a time is safest.', 15000);
 });
+
+// The first version saved under an older key. Move a record found there to
+// the current key once, so a teacher's saved scores are never lost by the rename.
+(function moveOldRecord() {
+  try {
+    const OLD_KEY = 'ufli-assessment';
+    const old = localStorage.getItem(OLD_KEY);
+    if (old !== null && localStorage.getItem(STORE_KEY) === null) localStorage.setItem(STORE_KEY, old);
+    if (old !== null && localStorage.getItem(STORE_KEY) !== null) localStorage.removeItem(OLD_KEY);
+  } catch (err) { /* storage unavailable: nothing to move */ }
+})();
 
 function readSaved() {
   try { return JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); }
@@ -1322,7 +1332,7 @@ function exportJSON() {
   };
 
   download(new Blob([JSON.stringify(assessment, null, 2)], { type: 'application/json' }),
-           `ufli_assessment_${fileTag()}.json`);
+           `phonics_assessment_${fileTag()}.json`);
 }
 
 // Quotes, commas and newlines all have to be escaped or a comment with a comma
@@ -1365,7 +1375,7 @@ function exportCSV() {
 
   const csv = '﻿' + rows.join('\r\n');   // BOM so Excel reads the accents
   download(new Blob([csv], { type: 'text/csv;charset=utf-8' }),
-           `ufli_assessment_${fileTag()}.csv`);
+           `phonics_assessment_${fileTag()}.csv`);
 }
 
 function exportPDF() {
@@ -1415,7 +1425,7 @@ function exportPDF() {
   // Title
   pdf.setFontSize(20);
   pdf.setTextColor(...colors.title);
-  pdf.text('UFLI Foundations Assessment Report', pageWidth / 2, yPosition, { align: 'center' });
+  pdf.text('Phonics Lesson Assessment Report', pageWidth / 2, yPosition, { align: 'center' });
   yPosition += 8;
 
   // Who and when. Without this two children assessed in one morning produced
@@ -1554,7 +1564,7 @@ function exportPDF() {
   }
   
   // Save PDF
-  pdf.save(`ufli_assessment_report_${fileTag()}.pdf`);
+  pdf.save(`phonics_assessment_report_${fileTag()}.pdf`);
   say('PDF saved to your Downloads folder.', 6000);
 }
 

@@ -61,7 +61,7 @@ NEW_GRAPHEMES = {
     23: {"graphemes": ["h"]},
     24: {"graphemes": ["r"]},
     26: {"graphemes": ["l"]},
-    27: {"note": "l practice. UFLI lists no second item here; ai is Lesson 84."}, 
+    27: {"note": "l practice. The program lists no second item here; ai is Lesson 84."}, 
     28: {"graphemes": ["w"]},
     29: {"graphemes": ["j"]},
     30: {"graphemes": ["y"], "note": "consonant y as in yes."},
@@ -133,13 +133,13 @@ NEW_GRAPHEMES = {
     91: {"graphemes": ["ew", "ui", "ue"]},
     93: {"graphemes": ["au", "aw", "augh"]},
     94: {"graphemes": ["ea_short_e", "a_short_o"],
-         "note": "UFLI teaches short e spelled ea (head, bread) and short o "
+         "note": "The program teaches short e spelled ea (head, bread) and short o "
                  "spelled a (want, wash) here. The tool had a schwa lesson, "
-                 "which UFLI does not have."},
+                 "which the program does not have."},
     95: {"graphemes": ["oi", "oy"]},
     96: {"graphemes": ["ou"], "note": "ou as in out; second sound at 115."},
     98: {"graphemes": ["kn", "wr", "mb"], "patterns": ["silent_letters"],
-         "note": "UFLI teaches exactly three silent-letter patterns here. "
+         "note": "The program teaches exactly three silent-letter patterns here. "
                  "mn is not taught anywhere in the 128, and talk/calm/half "
                  "are not part of this lesson."},
 
@@ -163,7 +163,7 @@ NEW_GRAPHEMES = {
                   "was previously dropped, so aigh was never taught at all."},
     115: {"graphemes": ["eu"], "note": "ou saying long u (soup) is safe now too."},
     116: {"graphemes": ["ough"]},
-    117: {"patterns": ["signal_vowels"], "note": "c=/s/ and g=/j/ only; UFLI has no s=/z/ here."},
+    117: {"patterns": ["signal_vowels"], "note": "c=/s/ and g=/j/ only; the program has no s=/z/ here."},
     118: {"graphemes": ["ch_sh", "ch_k", "gn", "gh"], "patterns": ["silent_t"]},
     119: {"suffixes": ["-sion", "-tion"]},
     120: {"suffixes": ["-ture"]},
@@ -228,8 +228,8 @@ SECOND_SOUND_LATER = {
 
 
 # ---------------------------------------------------------------------------
-# Corrections, verified against UFLI Foundations' published Toolbox and Scope &
-# Sequence (ufli.education.ufl.edu), July 2026.
+# Corrections, verified against the program's published Toolbox and Scope &
+# Sequence, July 2026.
 #
 # The assessment tool's curriculum object carries typos. We keep READING from
 # that tool so lesson names and order can never drift -- but we correct the
@@ -237,12 +237,12 @@ SECOND_SOUND_LATER = {
 #
 # THE SAME FIXES ARE STILL NEEDED IN phonics-assessment-tool/index.html.
 # Until they are made there, this layer is what stands between a typo and a
-# child. Every entry cites what the tool says and what UFLI actually teaches.
+# child. Every entry cites what the tool says and what the program actually teaches.
 # ---------------------------------------------------------------------------
 CURRICULUM_CORRECTIONS = {
-    10:  ("CVC Practice (a, i)",       "tool says '(g, i)'; UFLI has (a, i). The letter g is Lesson 16."),
-    11:  ("Nasalized A (am, an)",      "tool says '(am, on)'; UFLI has am/an."),
-    27:  ("l /l/ Part 2",              "tool says 'l /l/ Part 2, ai'. UFLI lists no second item; the "
+    10:  ("CVC Practice (a, i)",       "tool says '(g, i)'; the program has (a, i). The letter g is Lesson 16."),
+    11:  ("Nasalized A (am, an)",      "tool says '(am, on)'; the program has am/an."),
+    27:  ("l /l/ Part 2",              "tool says 'l /l/ Part 2, ai'. The program lists no second item; the "
                                        "stray letters are the -al ending misread as 'ai'. The vowel "
                                        "team ai is Lesson 84, and is NOT taught here."),
     51:  ("ng /ŋ/",                   "notation only; tool wrote /n/."),
@@ -250,37 +250,37 @@ CURRICULUM_CORRECTIONS = {
     58:  ("u_e /ū/, /yū/",             "tool says 'u /u/, /u/'. It is the VCe pattern u_e, and it "
                                        "carries a second sound /yu/ (cube) the tool lost."),
     67:  ("Compound Words, Closed/Closed",
-                                       "tool says 'Closed/Closed'. UFLI splits this into 67a Compound "
+                                       "tool says 'Closed/Closed'. The program splits this into 67a Compound "
                                        "Words and 67b Closed/Closed; compound words were missing."),
-    90:  ("oo /ū/ (moon)",            "tool wrote a breve, which is the book sound. UFLI Lesson 90 is "
+    90:  ("oo /ū/ (moon)",            "tool wrote a breve, which is the book sound. The program's Lesson 90 is "
                                        "the long oo. Lesson 89 is the other one."),
-    93:  ("au, aw, augh /aw/",         "tool says 'ugh'; UFLI has augh (caught, taught)."),
+    93:  ("au, aw, augh /aw/",         "tool says 'ugh'; the program has augh (caught, taught)."),
     94:  ("ea /ĕ/ (head), a /ŏ/ (want)",
-                                       "tool says 'schwa'. UFLI has no schwa lesson. Lesson 94 teaches "
+                                       "tool says 'schwa'. The program has no schwa lesson. Lesson 94 teaches "
                                        "short e spelled ea, and short o spelled a. This was the single "
                                        "largest error: it omitted two real sound-spellings and admitted "
-                                       "one UFLI does not teach."),
+                                       "one the program does not teach."),
     98:  ("Silent Letters (kn, wr, mb)",
-                                       "tool says '(kn, wr, mb, m)'. UFLI teaches THREE patterns here. "
+                                       "tool says '(kn, wr, mb, m)'. The program teaches THREE patterns here. "
                                        "The stray 'm' is the /m/ of 'mb /m/' split off in typing. It is "
                                        "not 'mn' -- mn is not taught anywhere in the 128."),
     111: ("ar /ər/, or /ər/",          "tool says '-ar, -or, -er/'; the third item is spurious."),
-    113: ("ear /ir/ (hear)",          "tool wrote the /er/ sound. UFLI Lesson 113 is the 'hear' sound, "
+    113: ("ear /ir/ (hear)",          "tool wrote the /er/ sound. The program's Lesson 113 is the 'hear' sound, "
                                        "not the 'her' sound."),
     114: ("Alternate /ā/ (ei, eigh, ey, ea, aigh)",
-                                       "tool says 'high'; UFLI has 'aigh'. Previously dropped, so aigh "
+                                       "tool says 'high'; the program has 'aigh'. Previously dropped, so aigh "
                                        "was never taught at all."),
-    116: ("ough /aw/, /ō/",            "tool wrote schwa for the second sound; UFLI has long o."),
+    116: ("ough /aw/, /ō/",            "tool wrote schwa for the second sound; the program has long o."),
     117: ("Signal Vowels (c /s/, g /j/)",
-                                       "tool adds 's /z/'; UFLI's signal-vowel lesson is c and g only."),
+                                       "tool adds 's /z/'; the program's signal-vowel lesson is c and g only."),
     127: ("bi-, tri-, uni-",           "tool drops the hyphen on 'tri'."),
 }
 
-# UFLI's real units are strictly contiguous blocks. The tool's 8 units are not
-# UFLI's and are not in numeric order -- Lesson 98 sits under "VCe", and 84-88
+# The program's real units are strictly contiguous blocks. The tool's 8 units are not
+# The program's and are not in numeric order -- Lesson 98 sits under "VCe", and 84-88
 # is placed before 77-83. Anything grouping by the tool's units shows lessons
 # out of teaching order.
-UFLI_UNITS = [
+UNITS_LIST = [
     (1, 34, "Unit 1: Alphabet"),
     (35, 41, "Unit 2: Alphabet Review & Longer Words"),
     (42, 53, "Unit 3: Digraphs"),
@@ -298,8 +298,8 @@ UFLI_UNITS = [
 ]
 
 
-def ufli_unit(n):
-    for lo, hi, name in UFLI_UNITS:
+def unit_of(n):
+    for lo, hi, name in UNITS_LIST:
         if lo <= n <= hi:
             return name
     raise ValueError(n)
@@ -368,13 +368,13 @@ def build():
         # at source the entry stays here as a record, but stops being a warning.
         if corrected and lessons[n]["skill"] != corrected:
             flags.append({"lesson": n, "toolSays": lessons[n]["skill"],
-                          "ufliTeaches": corrected, "note": why})
+                          "sourceTeaches": corrected, "note": why})
         out.append({
             "lesson": n,
             "name": lessons[n]["name"],
             "skill": corrected or lessons[n]["skill"],
             "toolSays": lessons[n]["skill"] if corrected else None,
-            "unit": ufli_unit(n),
+            "unit": unit_of(n),
             "toolUnit": lessons[n]["unit"],
             "introduces": intro,
             "allowedGraphemes": sorted(graphemes),
@@ -408,7 +408,7 @@ def build():
                              "membership BEFORE testing letter patterns.",
         "source": "phonics-assessment-tool/index.html curriculum object",
         "totalLessons": len(out),
-        "correctedAgainstUFLI": flags,
+        "correctedAgainstSource": flags,
         "correctionsStillNeededInTheAssessmentTool":
             ("phonics-assessment-tool/index.html still carries these typos."
              if flags else
@@ -423,9 +423,9 @@ def build():
           f"{len(out[40]['allowedHeartWords'])} heart words")
     print(f"lesson 128 allows {len(out[127]['allowedGraphemes'])} graphemes, "
           f"{len(out[127]['allowedHeartWords'])} heart words")
-    print(f"\n{len(flags)} lesson(s) corrected against UFLI:")
+    print(f"\n{len(flags)} lesson(s) corrected against the program:")
     for f in flags:
-        print(f"  Lesson {f['lesson']:>3}: {f['toolSays']!r} -> {f['ufliTeaches']!r}")
+        print(f"  Lesson {f['lesson']:>3}: {f['toolSays']!r} -> {f['sourceTeaches']!r}")
 
 
 if __name__ == "__main__":

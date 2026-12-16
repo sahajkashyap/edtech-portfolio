@@ -92,7 +92,7 @@ pedagogy leads the code.
 # This project — Reading Assessment Tool with Phonics Button
 
 This project adds ONE capability to the phonics assessment tool I already have
-(the "UFLI Foundations Tracker" at `phonics-assessment-tool/index.html`): a
+(the "Phonics Lesson Tracker" at `phonics-assessment-tool/index.html`): a
 **worksheet generator**. A button on that tool hands parents matched, printable
 practice worksheets for the exact skill the assessment flagged. Same tool, more
 capability — not a separate standalone app.
@@ -112,7 +112,7 @@ and order always match the tool exactly.
 - Phonics scope & sequence is a shared teaching method — fine to follow.
 - The Dolch word list (1936) is public domain — fine to use for sight words.
 - The Fry list is NOT free — never use it.
-- Never reproduce UFLI's wording, word lists, or page design. Original words only.
+- Never reproduce the program's wording, word lists, or page design. Original words only.
 
 ## Status
 

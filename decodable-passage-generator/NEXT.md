@@ -74,7 +74,7 @@ both gates and all 123 sheets fit.
 
 - **Sheet order**: grown-up sheet → the story → **the drawing** → questions,
   which are explicitly optional. The drawing *is* the comprehension check at
-  K–2. Published decodables (224 UFLI passages, CKLA readers) carry **zero**
+  K–2. Published decodables (224 published passages, CKLA readers) carry **zero**
   comprehension questions and a draw-the-story box instead. Ours stay because a
   parent at home has no teacher to ask.
 - **Heart words are mapped, not memorised**: sound boxes with a heart on the

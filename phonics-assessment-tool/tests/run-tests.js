@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 //
-// UFLI Foundations Tracker — regression tests.
+// Phonics Lesson Tracker — regression tests.
 //
 // WHAT THIS IS
 // ------------
@@ -215,7 +215,7 @@ const chartInk = page => page.evaluate(() => {
 });
 
 const saved = page => page.evaluate(() => {
-  const raw = localStorage.getItem('ufli-assessment');
+  const raw = localStorage.getItem('phonics-assessment');
   return raw ? JSON.parse(raw) : null;
 });
 
@@ -591,7 +591,7 @@ async function main(){
     // teacher typed in before closing the tab.
     check('a comment is saved as it is typed, without clicking away first',
           await page.evaluate(() => new Promise(r => setTimeout(() => {
-            const d = JSON.parse(localStorage.getItem('ufli-assessment') || '{}');
+            const d = JSON.parse(localStorage.getItem('phonics-assessment') || '{}');
             r(/sh and ch/.test(d.strengths || ''));
           }, 500))));
 
@@ -1260,7 +1260,7 @@ async function main(){
     for (const [what, raw] of bad){
       const errsBefore = pageErrors.length, conBefore = consoleErrors.length;
       await fresh(page, base);
-      await page.evaluate(v => localStorage.setItem('ufli-assessment', v), raw);
+      await page.evaluate(v => localStorage.setItem('phonics-assessment', v), raw);
       await reload(page);
       const state = await page.evaluate(() => ({
         child: document.getElementById('initials').value,
@@ -1283,10 +1283,35 @@ async function main(){
             state.child.length <= 4, JSON.stringify(state.child));
     }
 
+    // The tool was renamed in Dec 2026 and now saves under a new key. A teacher
+    // who saved scores before the rename must find them still there.
+    await fresh(page, base);
+    await page.evaluate(() => {
+      localStorage.removeItem('phonics-assessment');
+      localStorage.setItem('ufli-assessment',
+        '{"scores":{"Lesson 44":"Mastered"},"unit":"Unit 3: Digraphs","initials":"R.N.","sampleCleared":true}');
+    });
+    await reload(page);
+    check('scores saved before the rename come back after it',
+          await page.evaluate(() => document.getElementById('initials').value === 'R.N.' &&
+            [...document.querySelectorAll('#lessonsList > .lesson')]
+              .find(r => r.querySelector('.lesson-name').textContent.startsWith('Lesson 44:'))
+              .querySelector('.btn-score.m') !== null));
+    check('and they now live under the new name only',
+          await page.evaluate(() => localStorage.getItem('ufli-assessment') === null &&
+            JSON.parse(localStorage.getItem('phonics-assessment')).initials === 'R.N.'));
+    // A newer record is never overwritten by an old one left behind.
+    await page.evaluate(() => localStorage.setItem('ufli-assessment',
+      '{"initials":"O.L.","sampleCleared":true}'));
+    await reload(page);
+    check('an old leftover record never replaces the current one',
+          await page.evaluate(() => document.getElementById('initials').value === 'R.N.' &&
+            localStorage.getItem('ufli-assessment') === null));
+
     // A score has to be one of the three levels. "banana" is not a score, so it
     // must not be counted as one, and it must not colour a button in.
     await fresh(page, base);
-    await page.evaluate(() => localStorage.setItem('ufli-assessment',
+    await page.evaluate(() => localStorage.setItem('phonics-assessment',
       '{"scores":{"Lesson 42":"banana","Lesson 43":7,"Lesson 44":"Mastered"},' +
       '"unit":"Unit 3: Digraphs","initials":"A.B.","sampleCleared":true}'));
     await reload(page);
@@ -1300,7 +1325,7 @@ async function main(){
           }));
     // A unit that is not in the curriculum must not end up in the dropdown.
     await fresh(page, base);
-    await page.evaluate(() => localStorage.setItem('ufli-assessment',
+    await page.evaluate(() => localStorage.setItem('phonics-assessment',
       '{"unit":"No Such Unit","initials":"A.B.","sampleCleared":true}'));
     await reload(page);
     eq('a unit that does not exist never reaches the dropdown',
@@ -1641,7 +1666,7 @@ async function main(){
     eq('but Maya\'s EDITED paragraph does not sneak through as the teacher\'s words',
        await page.evaluate(() => document.getElementById('stretchesComment').value), '');
     check('the record stops claiming to be the sample',
-          await page.evaluate(() => !JSON.parse(localStorage.getItem('ufli-assessment')).sample));
+          await page.evaluate(() => !JSON.parse(localStorage.getItem('phonics-assessment')).sample));
     check('and even this careful path offers Undo',
           await page.evaluate(() =>
             document.getElementById('undoBtn').style.display !== 'none'));

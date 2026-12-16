@@ -55,7 +55,7 @@ reproductions attached, not as confirmed defects.
 | COSMETIC | yes | Neither modal responds to the Escape key, and once you scroll the 128-lesson picker the close "x" is thousands of pixels above the viewport. |
 | COSMETIC | yes | Three generated worksheets use an entire teaching sentence as the document <title>, up to 122 characters, which is what the browser tab and  |
 | COSMETIC | yes | index.html has no @media print rule of its own, so File > Print on the tracker prints the Get practice sheets / Export PDF / Export JSON / E |
-| COSMETIC | yes | The page ships with no favicon, no <html lang>, and no meta description — the browser tab shows a bare grey globe next to "UFLI Foundations  |
+| COSMETIC | yes | The page ships with no favicon, no <html lang>, and no meta description — the browser tab shows a bare grey globe next to "the published phonics program  |
 | COSMETIC | contrived | Same root cause as above, stated as the code fact it rests on: exportPDF() guards page breaks only for the 'Needs Work In' section; the Stre |
 | COSMETIC | yes | The bottom action row mixes two typefaces: the six <button>s fall back to Arial while the one <a> styled to match them renders in the system |
 | COSMETIC | yes | The tool's chosen page background (#E8D4C4) is dead CSS — an inline style on <body> overrides it, so the page always renders on plain white. |
@@ -94,7 +94,7 @@ Chrome via puppeteer over http://127.0.0.1:PORT/index.html, localStorage cleared
 2. Unit dropdown -> "Unit 3: Digraphs".
 3. Click M on Lesson 46, D on Lesson 47, E on Lesson 48 (a real child being scored on the screen the tool opened with).
 4. Type into the Strengths box: "Ellie blends VCe well when I cover the e."
-5. Wait 400ms; confirm localStorage 'ufli-assessment' holds strengths = "Ellie blends VCe well when I cover the e."
+5. Wait 400ms; confirm localStorage 'phonics-assessment' holds strengths = "Ellie blends VCe well when I cover the e."
 6. Click the toolbar button "Clear the sample" — exactly what the banner instructed.
 7. Read window.__confirmed.length, #undoBtn visibility, and localStorage again; then reload the page.
 Variant also run (p1.js/p2.js): first type your own initials J.M. over M.T. so the banner switches to "These are still Maya Torres' scores", then score
@@ -166,7 +166,7 @@ Served the folder over http on 127.0.0.1 and drove real Chrome (scratchpad/e2.js
 ```
 scratchpad/e5.js section A, real Chrome over http, run twice with identical results.
 1. Load index.html, localStorage.clear().
-2. localStorage.setItem('ufli-assessment', '{"sampleCleared":true,"unit":"Unit 3: Digraphs","initials":"A.B.","scores":{"Lesson 42":"Mastered","toString":"Mastered","valueOf":"Emerging"}}')
+2. localStorage.setItem('phonics-assessment', '{"sampleCleared":true,"unit":"Unit 3: Digraphs","initials":"A.B.","scores":{"Lesson 42":"Mastered","toString":"Mastered","valueOf":"Emerging"}}')
 3. Reload.
 4. Read the three count tiles, the scored buttons in #lessonsList, showLessonsByScore('m') and ('e'), the #pieChart text nodes, and exportCSV().
 5. Then score one more real lesson (setScore('Lesson 43','Emerging')) and re-read localStorage.
@@ -187,7 +187,7 @@ scratchpad/e5.js section A, real Chrome over http, run twice with identical resu
 scratchpad/e5.js section D, real Chrome over http.
 1. Load index.html, localStorage.clear(), reload, click #sampleBtn to clear Maya.
 2. Select 'Unit 3: Digraphs', type initials 'A.B.', score Lessons 42/43/44 Mastered. Wait 400ms. Tallies {e:0,d:0,m:3}; read the saved record into `good`.
-3. Simulate a write that was cut off: localStorage.setItem('ufli-assessment', good.slice(0, Math.floor(good.length*0.6))).
+3. Simulate a write that was cut off: localStorage.setItem('phonics-assessment', good.slice(0, Math.floor(good.length*0.6))).
 4. Reload and read the tiles, the Child box, the sample banner, #sayMsg, and localStorage.
 ```
 
@@ -305,7 +305,7 @@ Chrome via puppeteer over http (scratchpad/t5-warning.js and t9-shot.js). Before
 Chrome via puppeteer over http (scratchpad/t10-stamp.js). 1) localStorage.clear(), load index.html — the sample is on screen. 2) Type "R.P." over the Child box, set the date to 2026-06-02, type your own text into both comment boxes. 3) Pick Unit 3 and re-score every lesson Maya had at Emerging to Developing, i.e. replace her results with the real child's. 4) Click Export CSV and read the filename and first row. 5) Reload the page. 6) Click Export CSV and Export JSON again.
 ```
 
-**Observed vs expected:** Observed: both before and after the reload the file is named ufli_assessment_SAMPLE-RP_2026-06-02.csv and every row reads R.P.,2026-06-02,Maya Torres,...; the JSON says "sampleStudent": "Maya Torres" and "note": "SAMPLE STUDENT — Maya Torres. Made-up scores, not a real child."; the stored record still has sample:true. The only two buttons that clear the flag — "Clear her scores, keep what I typed" and "Clear the sample" — both delete every score (see the two findings above), so a teacher who has done a real assessment on top of the sample cannot get an unstamped export without redoing the whole assessment. Expected: a record whose initials, date, comments and scores have all been replaced by
+**Observed vs expected:** Observed: both before and after the reload the file is named phonics_assessment_SAMPLE-RP_2026-06-02.csv and every row reads R.P.,2026-06-02,Maya Torres,...; the JSON says "sampleStudent": "Maya Torres" and "note": "SAMPLE STUDENT — Maya Torres. Made-up scores, not a real child."; the stored record still has sample:true. The only two buttons that clear the flag — "Clear her scores, keep what I typed" and "Clear the sample" — both delete every score (see the two findings above), so a teacher who has done a real assessment on top of the sample cannot get an unstamped export without redoing the whole assessment. Expected: a record whose initials, date, comments and scores have all been replaced by
 
 ## corrupt-record-opens-as-if-nothing-was-wrong
 
@@ -317,7 +317,7 @@ Chrome via puppeteer over http (scratchpad/t10-stamp.js). 1) localStorage.clear(
 **Steps:**
 
 ```
-Chrome via puppeteer over http (scratchpad/t2-corrupt.js: 29 seeded records; scratchpad/t6-destroy.js: the three destructive ones). For each, localStorage.setItem('ufli-assessment', <record>) then reload and read the screen, #sayMsg, and localStorage. (a) {initials:"A.B.",date:"2026-03-09",unit:"Unit 3: Digraphs",scores:null,strengths:"Reads CVC words alone.",stretches:"th and wh.",sampleCleared:true} — same for scores:["Mastered","Mastered"]. Then click M on Lesson 42 and re-read localStorage. (b) same record but date:"2026-02-31" (also tried "03/09/2026" and "2026-03-09T08:00:00Z") with two real scores; then click one more score and re-read the stored date. (c) scores:{"Lesson 42":"mastered","Lesson 43":"Developing ","Lesson 44":"M","Lesson 45":3,"Lesson 46":"Emerging"}.
+Chrome via puppeteer over http (scratchpad/t2-corrupt.js: 29 seeded records; scratchpad/t6-destroy.js: the three destructive ones). For each, localStorage.setItem('phonics-assessment', <record>) then reload and read the screen, #sayMsg, and localStorage. (a) {initials:"A.B.",date:"2026-03-09",unit:"Unit 3: Digraphs",scores:null,strengths:"Reads CVC words alone.",stretches:"th and wh.",sampleCleared:true} — same for scores:["Mastered","Mastered"]. Then click M on Lesson 42 and re-read localStorage. (b) same record but date:"2026-02-31" (also tried "03/09/2026" and "2026-03-09T08:00:00Z") with two real scores; then click one more score and re-read the stored date. (c) scores:{"Lesson 42":"mastered","Lesson 43":"Developing ","Lesson 44":"M","Lesson 45":3,"Lesson 46":"Emerging"}.
 ```
 
 **Observed vs expected:** Observed (a): the tool opens showing A.B., the right date, the right unit and both of the teacher's comments — and 0/0/0 in the chart and the three count tiles, with #sayMsg empty and nothing anywhere on the page matching /could not|problem|damag|corrupt|refus|not read/. One click on a score button then rewrites the record, so the original bytes are gone. (b) the date box comes back blank with no message, and one further score writes date:"" over "2026-02-31" permanently — the CSV/JSON then say no-date. (c) five scores in the record, one on screen: counts 0/0/1, silently. Expected, per the tool's own rule that a half-written record must not be trusted: say so on screen — "part of the saved a
@@ -364,7 +364,7 @@ Case A (scratchpad/stranger/t-flag.js): loaded the tool cold, clicked "Clear the
 3. TEST B (what it costs): delay ONLY the html2canvas response by 4000ms, answer every other cdnjs request instantly, then poll every 100ms for getBoundingClientRect().height of '.header h1' to become > 0.
 ```
 
-**Observed vs expected:** TEST A: window.html2canvas === 'undefined', yet the page renders fully (scrollHeight > 500, 12 lesson rows, 3 chart wedges), the PDF still saves as ufli_assessment_report_SAMPLE-MT_2026-08-08.pdf with 39 lines of text, every export and worksheet works, and there are ZERO page errors — the only console line is the aborted request itself. `grep -c html2canvas index.html` returns 1: the <script> tag on line 6 is the sole occurrence in the whole 2613-line file. TEST B: the page heading did not paint until 4081ms after navigation start (window load at 4084ms). Expected: a script that is never referenced should not be fetched at all, and certainly not as a render-blocking <head> tag with no defer/
+**Observed vs expected:** TEST A: window.html2canvas === 'undefined', yet the page renders fully (scrollHeight > 500, 12 lesson rows, 3 chart wedges), the PDF still saves as phonics_assessment_report_SAMPLE-MT_2026-08-08.pdf with 39 lines of text, every export and worksheet works, and there are ZERO page errors — the only console line is the aborted request itself. `grep -c html2canvas index.html` returns 1: the <script> tag on line 6 is the sole occurrence in the whole 2613-line file. TEST B: the page heading did not paint until 4081ms after navigation start (window load at 4084ms). Expected: a script that is never referenced should not be fetched at all, and certainly not as a render-blocking <head> tag with no defer/
 
 ## letter-qu-worksheet-says-ququ
 
@@ -410,7 +410,7 @@ node harness, real Chrome over http://127.0.0.1:PORT/index.html (server = node h
 Executed in headless Chrome (puppeteer-core) against a node http server on 127.0.0.1 serving the tool folder; scripts /private/tmp/claude-501/-Users-sahajkashyap/8b30f2b0-b294-4070-9d08-21712382187a/scratchpad/probe7.js and probe9.js. 1) localStorage.clear(), reload — the Maya Torres sample loads. 2) Click the Child box, select all, type "JM". The banner switches to "These are still Maya Torres' scores... every score, and both comment boxes, still belong to the made-up sample student" and the button "Clear her scores, keep what I typed" (#startMineBtn) appears — verified visible via offsetParent. 3) Click into the Stretches box, press Cmd+Down to reach the end of her text, type " Drill nk." — i.e. add to her paragraph rather than replace it. 4) Wait 400ms so the 300ms save debounce has landed. 5) Click #startMineBtn. 6) Read the boxes, snapshot().sample, and the banner. 7) Reload and read again. 8) Click Export CSV and read the blob text and download filename.
 ```
 
-**Observed vs expected:** OBSERVED after pressing the button: initials "JM" kept (right), all 57 sample scores gone (right), sample banner gone, snapshot().sample === false, Strengths box "" (right — it was never touched), but the Stretches box still holds Maya's whole fabricated paragraph: "th and wh still come out as /f/ and /w/, and she guesses at ng and nk at the end of a word. Magic e is brand new — she reads "c Drill nk.ape" as "cap" about half the time. Ten minutes a day on VCe words, and th cards in the warm-up." It survives a reload unchanged. Exported CSV is named ufli_assessment_JM_2026-08-08.csv (no SAMPLE prefix), its Sample column is empty, "Maya" appears nowhere — and the Stretches cell is her invented
+**Observed vs expected:** OBSERVED after pressing the button: initials "JM" kept (right), all 57 sample scores gone (right), sample banner gone, snapshot().sample === false, Strengths box "" (right — it was never touched), but the Stretches box still holds Maya's whole fabricated paragraph: "th and wh still come out as /f/ and /w/, and she guesses at ng and nk at the end of a word. Magic e is brand new — she reads "c Drill nk.ape" as "cap" about half the time. Ten minutes a day on VCe words, and th cards in the warm-up." It survives a reload unchanged. Exported CSV is named phonics_assessment_JM_2026-08-08.csv (no SAMPLE prefix), its Sample column is empty, "Maya" appears nowhere — and the Stretches cell is her invented
 
 ## all-lessons-out-of-order
 
@@ -671,7 +671,7 @@ Real Chrome, tool served over http://127.0.0.1 from /Users/sahajkashyap/Document
 Real Chrome over http. For each of ['M.T.','MT','É.C.','Ö.Ç.','李明','м.т.','A-B','A B']: fresh page + localStorage.clear, click 'Clear the sample', click the Child box, select-all, type the initials, choose 'Unit 1: Alphabet & Sounds', click M on Lesson 1, then Export CSV, Export JSON and Export PDF (jsPDF stubbed to record the filename). Downloads intercepted via the a[download] click and the blob text read back.
 ```
 
-**Observed vs expected:** 'Ö.Ç.' -> ufli_assessment_no-initials_2026-08-08.csv / .json / ufli_assessment_report_no-initials_2026-08-08.pdf, while the Child cell inside reads 'Ö.Ç.' and the PDF header line reads 'Child: Ö.Ç.'. '李明' and 'м.т.' produce exactly the same three filenames — two different children, indistinguishable files. 'É.C.' -> ufli_assessment_C_... (silently reduced to one letter). Expected: the filename agrees with the record it contains, the way the suite already requires for the date ('an undated CSV is not named for today / it says so in its name instead') and for two children ('a second child gets a different filename'). Cause: index.html:759 strips everything outside /[^A-Za-z0-9]/ before falling
+**Observed vs expected:** 'Ö.Ç.' -> phonics_assessment_no-initials_2026-08-08.csv / .json / phonics_assessment_report_no-initials_2026-08-08.pdf, while the Child cell inside reads 'Ö.Ç.' and the PDF header line reads 'Child: Ö.Ç.'. '李明' and 'м.т.' produce exactly the same three filenames — two different children, indistinguishable files. 'É.C.' -> phonics_assessment_C_... (silently reduced to one letter). Expected: the filename agrees with the record it contains, the way the suite already requires for the date ('an undated CSV is not named for today / it says so in its name instead') and for two children ('a second child gets a different filename'). Cause: index.html:759 strips everything outside /[^A-Za-z0-9]/ before falling
 
 ## review-sort-example-word-is-not-in-the-word-bank
 
@@ -729,11 +729,11 @@ Clear the sample, open Unit 3: Digraphs, click E on Lesson 42, D on Lesson 43, M
 ```
 scratchpad/e5.js section C, real Chrome over http.
 1. Load index.html, localStorage.clear().
-2. localStorage.setItem('ufli-assessment', JSON.stringify({sampleCleared:true, initials:'A\u{1F467}\u{1F466}', date:'2026-03-04'}))  — 'A' plus two emoji, five code units.
+2. localStorage.setItem('phonics-assessment', JSON.stringify({sampleCleared:true, initials:'A\u{1F467}\u{1F466}', date:'2026-03-04'}))  — 'A' plus two emoji, five code units.
 3. Reload, read document.getElementById('initials').value and its code points, then click exportCSV().
 ```
 
-**Observed vs expected:** The Child box holds 'A\u{1F467}\uD83D' — three code points, the last of which is the unpaired high surrogate D83D, which paints as a broken-character box. The CSV filename comes out as ufli_assessment_A_2026-03-04.csv. Expected: truncation should not split a character; slice on code points, or drop the trailing lone surrogate. Reaching this needs a hand-written storage record — the box's maxlength="4" stops it being typed or pasted.
+**Observed vs expected:** The Child box holds 'A\u{1F467}\uD83D' — three code points, the last of which is the unpaired high surrogate D83D, which paints as a broken-character box. The CSV filename comes out as phonics_assessment_A_2026-03-04.csv. Expected: truncation should not split a character; slice on code points, or drop the trailing lone surrogate. Reaching this needs a hand-written storage record — the box's maxlength="4" stops it being typed or pasted.
 
 ## repeat-message-cut-short
 
@@ -810,7 +810,7 @@ scratchpad/stranger/t-print.js and t-print2.js: loaded the tool cold, called pag
 
 **COSMETIC** — reachable
 
-**What:** The page ships with no favicon, no <html lang>, and no meta description — the browser tab shows a bare grey globe next to "UFLI Foundations Tracker".
+**What:** The page ships with no favicon, no <html lang>, and no meta description — the browser tab shows a bare grey globe next to "Phonics Lesson Tracker".
 
 **Steps:**
 

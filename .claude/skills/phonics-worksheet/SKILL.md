@@ -4,7 +4,7 @@ description: >-
   Create printable K-2 phonics practice worksheets that match a flagged phonics
   skill (short vowels, digraphs, VCe, vowel teams, r-controlled, affixes, etc.).
   Use whenever building, editing, or extending phonics/decoding practice sheets
-  for the Reading Assessment Tool with Phonics Button (the UFLI Foundations
+  for the Reading Assessment Tool with Phonics Button (the phonics lesson
   phonics assessment tool), or any request to generate a one-skill-per-page
   decodable practice sheet for parents to print at home. Enforces the confirmed
   Short a template structure and the hard copyright rules.
@@ -24,7 +24,7 @@ one click hands the parent matched practice for that exact skill.
   build confidence, then climb to the target ("stretch") skill. End on a win.
 - **Original content only.** Write every word list, sentence, and instruction
   from scratch. Never reproduce any published program's wording, word lists, or
-  page design — specifically **never** copy UFLI's wording/word choices/layout.
+  page design — specifically **never** copy the program's wording/word choices/layout.
 - **Sight words: Dolch only.** Any sight/heart words come from the public-domain
   **Dolch list (1936)**. The **Fry list is NOT free — never use it.**
 - **Scope & sequence is fine to follow** — the phonics teaching order is a

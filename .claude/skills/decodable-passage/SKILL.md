@@ -234,4 +234,4 @@ they are shared. Specific to passages:
 - Scope & sequence is a shared teaching method — fine to follow.
 - Dolch (1936) is public domain — fine for sight/heart words.
 - The Fry list is **not** free — never use it.
-- Never reproduce UFLI's wording, word lists, or page design. Original text only.
+- Never reproduce the program's wording, word lists, or page design. Original text only.

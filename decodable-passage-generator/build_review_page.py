@@ -15,7 +15,7 @@ OUT = pathlib.Path(__file__).parent / "sound-list-review.html"
 
 
 def compact(doc):
-    flagged = {f["lesson"]: f["note"] for f in doc["correctedAgainstUFLI"]}
+    flagged = {f["lesson"]: f["note"] for f in doc["correctedAgainstSource"]}
     rows, prev_hearts = [], []
     for L in doc["lessons"]:
         intro = L["introduces"]
@@ -248,7 +248,7 @@ sync(41);
 def build():
     doc = json.loads(SRC.read_text())
     rows = compact(doc)
-    flagged = doc["correctedAgainstUFLI"]
+    flagged = doc["correctedAgainstSource"]
     n_wb = len({r["n"] for r in rows if r["wb"]})
     final = rows[-1]
 
@@ -259,7 +259,7 @@ def build():
           <div class="hd"><span class="num">Lesson {f['lesson']}</span></div>
           <div class="swap"><span class="was">{f['toolSays']}</span>
             <span class="arw">&rarr;</span>
-            <span class="now">{f['ufliTeaches']}</span></div>
+            <span class="now">{f['sourceTeaches']}</span></div>
           <p>{f['note']}</p>
         </div>"""
 
@@ -275,23 +275,23 @@ def build():
   has been taught by that point &mdash; so a story can be checked against it word
   by word instead of by eye.</p>
   <p class="lede"><strong>Lessons are cumulative.</strong> A child on Lesson 41
-  has had 1 through 40. UFLI publishes no other prerequisites &mdash; the sequence
+  has had 1 through 40. The program publishes no other prerequisites &mdash; the sequence
   is simply in order, which is what every sheet&rsquo;s opening banner says.</p>
 
   <div class="stats">
     <div class="stat"><div class="v">128</div><div class="k">Lessons</div></div>
     <div class="stat"><div class="v">{len(final['allG'])}</div><div class="k">Sounds by the end</div></div>
     <div class="stat"><div class="v">{len(final['allH'])}</div><div class="k">Heart words</div></div>
-    <div class="stat is-flag"><div class="v">{len(flagged)}</div><div class="k">Corrected vs UFLI</div></div>
+    <div class="stat is-flag"><div class="v">{len(flagged)}</div><div class="k">Corrected vs source</div></div>
     <div class="stat is-wb"><div class="v">{n_wb}</div><div class="k">Need a word list</div></div>
   </div>
 </header>
 
 <section>
-  <h2>{len(flagged)} lessons corrected against the UFLI manual</h2>
-  <p class="sub">Checked against UFLI Foundations' published Toolbox and Scope
+  <h2>{len(flagged)} lessons corrected against the published manual</h2>
+  <p class="sub">Checked against the program's published Toolbox and Scope
   &amp; Sequence. <strong>Your lesson order is right</strong> &mdash; every lesson number
-  teaches what UFLI says it teaches, in the right sequence. These {len(flagged)}
+  teaches what the program says it teaches, in the right sequence. These {len(flagged)}
   entries had typos in the wording; the corrections are applied here.
   <strong>The same typos are still in your assessment tool</strong> and will come
   back unless they are fixed there too.</p>
@@ -322,7 +322,7 @@ def build():
 <footer>
   Built from <code>sound-list.json</code>, which is generated from the phonics
   assessment tool's own curriculum &mdash; so lesson names and order cannot drift.
-  Lesson names and units verified against UFLI Foundations&rsquo; published Toolbox
+  Lesson names and units verified against the program&rsquo;s published Toolbox
   and Scope &amp; Sequence, July 2026. Scope &amp; sequence is a teaching method and
   free to follow; all passage text here is original.
   Heart words are from the public-domain Dolch list (1936).

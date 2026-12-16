@@ -311,10 +311,10 @@ def build():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Decodable Passages &mdash; all 128 lessons</title>
-<meta name="description" content="A printable reading practice packet for every UFLI Foundations lesson, 1 to 128.">
+<meta name="description" content="A printable reading practice packet for every lesson, 1 to 128.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Decodable Passages &mdash; all 128 lessons">
-<meta property="og:description" content="A printable reading practice packet for every UFLI Foundations lesson, 1 to 128.">
+<meta property="og:description" content="A printable reading practice packet for every lesson, 1 to 128.">
 <style>{CSS}</style>
 <div class="wrap">
 <header>
@@ -346,7 +346,7 @@ def build():
 
 <section>
   <h2>Every lesson</h2>
-  <p class="sub">Grouped by UFLI's real units. Click a card to preview its story
+  <p class="sub">Grouped by unit, in lesson order. Click a card to preview its story
   right here. <strong>Print this sheet</strong> opens that lesson's printable
   packet in a new tab &mdash; that's the one to print for your child. Use the
   buttons below to jump straight to a unit.</p>

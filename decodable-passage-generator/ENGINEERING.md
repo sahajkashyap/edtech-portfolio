@@ -30,7 +30,7 @@ checking them by eye does not scale to 128 lessons.
                     ┌─────────────────────────────┐
    assessment  ───► │  build_sound_list.py        │
    tool's           │  + CURRICULUM_CORRECTIONS   │ ──►  sound-list.json
-   curriculum       │  + UFLI_UNITS               │      (the rulebook)
+   curriculum       │  + UNITS_LIST               │      (the rulebook)
                     └─────────────────────────────┘
                                                               │
    writer  ──── draft ────►  audit_passage.py  ◄──────────────┘
@@ -50,7 +50,7 @@ Four properties this buys:
 2. **The checker is not the writer.** `audit_passage.py` has no opinion about
    the story and no stake in it.
 3. **Judgement calls are visible.** Every inference is a `note` in source, and
-   every correction cites what the source says against what UFLI teaches.
+   every correction cites what the source says against what the program teaches.
 4. **Silence is never approval.** Empty input returns "NOT CHECKED", exit 1.
 
 ---
@@ -98,25 +98,25 @@ Also caught: Lesson 66 was a cliff where the syllable limit vanished entirely
 
 ### Round 3 — checking the source data itself
 
-An agent verified the whole curriculum against UFLI Foundations' published
+An agent verified the whole curriculum against the program's published
 Toolbox and Scope & Sequence.
 
-**The lesson order was correct** — every lesson number teaches what UFLI says,
+**The lesson order was correct** — every lesson number teaches what the program says,
 in sequence. But **17 entries carried typos**, four of which changed what a
 child would see:
 
-| Lesson | Source said | UFLI teaches |
+| Lesson | Source said | Program teaches |
 |---|---|---|
-| 94 | `schwa` | `ea` /ĕ/ (*head*), `a` /ŏ/ (*want*) — UFLI has no schwa lesson |
+| 94 | `schwa` | `ea` /ĕ/ (*head*), `a` /ŏ/ (*want*) — the program has no schwa lesson |
 | 98 | `kn, wr, mb, m` | `kn, wr, mb` only — `mn` is taught nowhere in the 128 |
 | 114 | `... high ...` | `aigh` — had been dropped, so never taught at all |
 | 27 | `l /l/ Part 2, ai` | `l /l/ Part 2` — the stray letters are `-al` |
 
-It also established that the **unit labels were not UFLI's**: UFLI has 14
+It also established that the **unit labels were not the program's**: The program has 14
 contiguous units; the source had 8 that ran out of numeric order.
 
 And it identified the *provenance* of the typos — the wording matches a
-third-party correlation chart rather than UFLI's own document, and every error
+third-party correlation chart rather than the program's own document, and every error
 is a one- or two-character slip off that chart.
 
 ### Result
@@ -151,7 +151,7 @@ which each is safe, or `999` for never.
 
 **Correct the source in the open.** The assessment tool still carries the 17
 typos and would re-import them. `CURRICULUM_CORRECTIONS` documents each one —
-what the tool says, what UFLI teaches, why — instead of silently patching data.
+what the tool says, what the program teaches, why — instead of silently patching data.
 
 **Pedagogy constrains layout, not the reverse.** A K–2 child is still learning
 to hold a pencil, so writing lines are 80px and drawing boxes get their own
@@ -165,7 +165,7 @@ packet to 4, which was the correct outcome.
 
 | Component | State |
 |---|---|
-| Sound list, 128 lessons, verified against UFLI | Built |
+| Sound list, 128 lessons, verified against the program | Built |
 | Deterministic auditor, 87 regression tests | Built |
 | Page-fit checker | Built |
 | Two skills encoding the rules and the loop | Built |
@@ -199,5 +199,5 @@ Exit codes: `0` clean, `1` violations found, `2` bad usage.
 
 Scope and sequence is a shared teaching method and free to follow. Sight words
 come from the public-domain Dolch list (1936); the Fry list is not free and is
-never used. No UFLI wording, word lists, or page design is reproduced — all
+never used. No program wording, word lists, or page design is reproduced — all
 passage text and page layout is original.

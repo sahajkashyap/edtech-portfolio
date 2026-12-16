@@ -50,7 +50,7 @@ reproductions attached, not as confirmed defects.
 | COSMETIC | yes | Opening one story stretches the two other cards in its CSS grid row to the same height, turning them into tall, mostly empty boxes. |
 | COSMETIC | contrived | An empty warm-up array renders a bare "warm-up:" label with nothing after it, and a null title renders the literal word "None" as the story' |
 | COSMETIC | yes | Clicking a lesson card that is sitting on the bottom edge of the window opens its story entirely below the fold and the page does not scroll |
-| COSMETIC | yes | The only sentence that says where the lesson numbering comes from is "Grouped by UFLI's real units" — UFLI appears exactly once on the page  |
+| COSMETIC | resolved | The page named its source program only by an unexpanded acronym. RESOLVED Dec 16 2026: the program's name was removed from the whole site; the page now says "Grouped by unit, in lesson order." |
 | COSMETIC | yes | Printing the front page (no @media print rule exists) turns all 128 "Print this sheet" buttons into near-white text with no button shape — d |
 | COSMETIC | yes | Clicking the last unit button, "Unit 14: Additional Affixes", scrolls to the bottom of the page, where the sticky banner pinned at the very  |
 | COSMETIC | contrived | Story text is dropped into the HTML unescaped, so anything between angle brackets disappears from the preview while still being counted in t |
@@ -736,22 +736,13 @@ Screenshots bottom-before.png / bottom-after.png in the same scratchpad folder.
 
 **Observed vs expected:** Observed: d.open === true, scrollY unchanged at 2834, story rect top 886 bottom 1147 in a 900px viewport — 13.7px of a 261px story is on screen, i.e. a blank strip. The card's border went rgb(212,197,185) -> rgb(55,138,221) and the document grew from 8780 to 9092. Expected: opening a story should put at least the first line of it where the reader can see it (a scrollIntoView on open, or scroll-margin), rather than leaving the page looking untouched — the natural next move is to click again, which closes it.
 
-## ufli-acronym-never-expanded
+## program-name-never-expanded
 
-**COSMETIC** — reachable
+**COSMETIC** — RESOLVED Dec 16 2026
 
-**What:** The only sentence that says where the lesson numbering comes from is "Grouped by UFLI's real units" — UFLI appears exactly once on the page and is never expanded.
+**What:** The only sentence that said where the lesson numbering came from named the source program by a bare, unexpanded four-letter acronym, which a reader arriving cold would not know.
 
-**Steps:**
-
-```
-1. Same server + Chrome setup, 1280x900, http://127.0.0.1:<port>/index.html.
-2. Cloned document.body, removed every .grid (the lesson cards), read .innerText to get just the framing prose a stranger reads.
-3. The "Every lesson" section blurb reads: "Grouped by UFLI's real units. Click a card to preview its story right here. Print this sheet opens that lesson's printable packet in a new tab..."
-4. Counted /UFLI/ in document.body.innerText over the whole page: exactly 1. No expansion, no gloss, no link.
-```
-
-**Observed vs expected:** Observed: the page's single statement of provenance for a 128-lesson scope and sequence rests on a bare four-letter acronym, unexpanded. A parent who arrives from the tracker may know it; a hiring manager opening the portfolio cold does not. Expected: one clause of expansion, e.g. "the UFLI Foundations scope and sequence".
+**Resolution:** The program's name was removed from the whole site on Dec 16 2026. The blurb now reads "Grouped by unit, in lesson order." and the page names no outside program.
 
 ## index-page-prints-buttons-as-grey-ghosts
 

@@ -28,7 +28,7 @@ raters pictured faucets. 108 → 67 → 64, and those 64 were real.
 
 **Going and reading real decodable readers.** The teacher's push — *"you've
 never been in a classroom with a child"* — was the single most useful correction
-of the day. Reading 224 UFLI passages and CKLA's readers settled arguments that
+of the day. Reading 224 published passages and CKLA's readers settled arguments that
 would otherwise have been my taste against theirs: our stories were 3× too
 short, we used a stiff construction 15× too often, and 37 of the words I had
 flagged appear nowhere in real material.
@@ -60,7 +60,7 @@ generated artefacts before showing anyone anything.
 
 **I mis-mapped seven heart words**, four of them the same mistake repeated: a
 silent letter given its own sound box (`walk` as `w a l k`, `two` as `t w o`).
-Caught only because it was checked against UFLI's published card deck.
+Caught only because it was checked against the program's published card deck.
 
 **My time estimates were consistently wrong**, in both directions — I guessed
 5–6 hours for work that took about 90 minutes, then under-estimated the

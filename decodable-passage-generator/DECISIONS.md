@@ -228,7 +228,7 @@ Lessons 1–5 had nothing, and the reason was real: Lesson 1 teaches only `a`, s
 there is not a single word a child could read. Lesson 2 adds `m` and yields
 exactly one word — *am*. A story is not possible until about Lesson 6.
 
-**A finding worth keeping: UFLI itself has no home-practice sheet for Lessons
+**A finding worth keeping: The program itself has no home-practice sheet for Lessons
 1–4.** Their home materials begin at Lesson 5 and their decodable passages at
 Lesson 8. This gap is the program's gap, so filling it extends the sequence
 rather than catching up with it.
@@ -242,7 +242,7 @@ Lessons 1–4, three pages each — grown-up sheet, the letter, then practice:
   (Ehri, Deffner & Wilce): a letter drawn into its picture needs fewer
   repetitions before the sound sticks.
 - **Mouth check** — one line on what the lips and tongue do, and "look in a
-  mirror together." Both CKLA and UFLI teach the articulatory gesture.
+  mirror together." CKLA and the phonics program this site follows both teach the articulatory gesture.
 - **Letter formation**, the largest block: numbered stroke arrows, a start dot
   on every letter, three-line guides with a dotted midline, and the child says
   the **sound** each time they finish one.

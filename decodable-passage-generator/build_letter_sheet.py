@@ -508,10 +508,10 @@ def head(n, skill, page_note):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Letter &amp; Sound Sheet &mdash; Lesson {n}, {esc(skill)}</title>
-<meta name="description" content="A printable letter and sound sheet for UFLI Lesson {n}, {esc(skill)}.">
+<meta name="description" content="A printable letter and sound sheet for Lesson {n}, {esc(skill)}.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lesson {n}: Letter &amp; Sound Sheet">
-<meta property="og:description" content="A printable letter and sound sheet for UFLI Lesson {n}, {esc(skill)}.">
+<meta property="og:description" content="A printable letter and sound sheet for Lesson {n}, {esc(skill)}.">
 <style>{css()}
   /* Scoped to the five letter sheets only -- the other 123 keep the
      stylesheet exactly as it is. The blend words were made much larger

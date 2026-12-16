@@ -61,12 +61,12 @@ IRREGULAR_WORDS = {
     "put": 999, "push": 999, "bush": 999,
     # -ull is explicitly taught at Lesson 43 (-all, -oll, -ull)
     "pull": 43, "full": 43, "bull": 43,
-    # a saying short o -- UFLI teaches this at Lesson 94 (a /o/, as in want)
+    # a saying short o -- The program teaches this at Lesson 94 (a /o/, as in want)
     "wash": 94, "want": 94, "watch": 94, "swan": 94, "wasp": 94, "wand": 94,
     "was": 999, "what": 999, "water": 999,
     # mb IS taught at Lesson 98
     "climb": 98, "comb": 98, "lamb": 98, "thumb": 98, "numb": 98, "limb": 98,
-    # silent letters UFLI does NOT teach anywhere in the 128. Verified against
+    # silent letters the program does NOT teach anywhere in the 128. Verified against
     # the published Toolbox: Lesson 98 covers kn, wr and mb only.
     "talk": 999, "walk": 999, "chalk": 999, "calf": 999, "half": 999,
     "calm": 999, "palm": 999, "folk": 999, "yolk": 999, "could": 999,
@@ -84,7 +84,7 @@ IRREGULAR_WORDS = {
 Y_AS_VOWEL_LESSON = 73
 
 # An OPEN syllable is a syllable ending in a single vowel, and that vowel says
-# its LONG sound: go, he, she, we, no, so, hi. UFLI teaches this at Lesson 66.
+# its LONG sound: go, he, she, we, no, so, hi. The program teaches this at Lesson 66.
 # Before then a child reads the vowel short, so "no" comes out as /n/-/o/.
 # Found by reading a generated Lesson 12 story that used "No" and "So".
 OPEN_SYLLABLE_LESSON = 66
@@ -443,7 +443,7 @@ SELFTEST = [
     (30, "buy", False, "uy at lesson 30"),
     (41, "gem", False, "soft g"),
     (41, "acid", False, "soft c + 2 syllables"),
-    (53, "talk", False, "silent l; UFLI never teaches lk"),
+    (53, "talk", False, "silent l; the program never teaches lk"),
     (128, "talk", False, "and still not at the last lesson"),
     (94, "want", True, "a saying short o is taught at Lesson 94"),
     (41, "want", False, "before it is taught as a heart word"),
@@ -533,7 +533,7 @@ KNOWN_LIMITATIONS = [
      "carries requiresWordBank in sound-list.json — see also th (46), ea and "
      "ey (85), oo (89), ou (96), ear (112)."),
     ("head", 85,
-     "RESOLVED at Lesson 94 -- UFLI does teach short e spelled ea there. "
+     "RESOLVED at Lesson 94 -- The program does teach short e spelled ea there. "
      "Between 85 and 93 the ea gate is open for the long-e sound, so head-type "
      "words in that window still need the word bank."),
     ("irregular words", 0,

@@ -5,7 +5,7 @@ At these lessons a distinct story is arithmetically impossible — Lesson 6 has
 five decodable content words in existence and Form A spends four of them. Every
 program in the field uses word-level measures here instead, so we do too.
 
-Structure mirrors UFLI's own progress monitoring:
+Structure mirrors the program's own progress monitoring:
 
     5 real words          drawn from the lesson's available pool
     5 nonsense words      decodable pseudowords (the NWF measure)

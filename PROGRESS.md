@@ -292,7 +292,7 @@ which one, and the run will stop rather than pass quietly.
 - **The sound list.** `decodable-passage-generator/sound-list.json` records, for
   each of the 128 lessons, exactly which letters, letter teams and heart words a
   child has by then. Generated from the assessment tool's own curriculum so the
-  names can never drift. Verified against UFLI's published scope and sequence:
+  names can never drift. Verified against the program's published scope and sequence:
   **the lesson order is correct**, and 17 entries had typos, now corrected in the
   open in `CURRICULUM_CORRECTIONS`.
 - **The auditor.** `audit_passage.py` checks a passage word by word and did not
@@ -331,7 +331,7 @@ which one, and the run will stop rather than pass quietly.
 ## 2026-07-23
 
 **Done**
-- Built the **phonics worksheet generator** on the existing UFLI Foundations
+- Built the **phonics worksheet generator** on the existing phonics lesson
   Tracker (`phonics-assessment-tool/index.html`): a "Generate practice
   worksheets" button + skill picker that produces a printable practice sheet
   for the exact skill the assessment flagged.
