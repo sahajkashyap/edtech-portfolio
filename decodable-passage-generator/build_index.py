@@ -320,6 +320,7 @@ def build():
 <header>
   <div class="eyebrow">Reading Foundations &middot; decodable passages</div>
   <h1>Reading practice for every lesson: 128 lessons with 128 printable practice sheets</h1>
+  <p class="byline" style="margin:.4rem 0 0;font-size:.82rem;color:var(--muted)">Designed by Sahaj Kashyap.</p>
   <p class="lede">Each one uses only the sounds taught by that point. Every word was
   checked against the lesson's rulebook before the sheet was made &mdash; none of these
   were eyeballed. Click any lesson below to read its story and open its printable
